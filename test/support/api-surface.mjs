@@ -18,7 +18,7 @@ export const API_SURFACE = {
     cjs: true,
   },
   'prores-wasm-encoder/mediabunny': {
-    functions: ['registerProResEncoder', 'default'],
+    functions: ['registerProResEncoder', 'buildMarkerXmp', 'default'],
     classes: ['ProResVideoEncoder'],
     objects: ['ProResProfile'],
     cjs: false, // ESM-only, like MediaBunny itself

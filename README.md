@@ -171,6 +171,33 @@ this entry point is ESM-only. Select the ProRes variant with
 from `bitrate` and alpha settings. Encoded frames are identical to the ones
 this library's own muxer writes.
 
+### After Effects Markers
+
+`buildMarkerXmp` writes markers into the `.mov` that After Effects shows as
+layer markers when the file is imported. Pass it as the raw `XMP_`
+metadata tag, before `output.start()`:
+
+```javascript
+import { buildMarkerXmp } from 'prores-wasm-encoder/mediabunny';
+
+output.setMetadataTags({
+  raw: {
+    XMP_: buildMarkerXmp([
+      { time: 0, comment: 'Intro' },
+      { time: 2.5, duration: 1, comment: 'Logo hit\nhold 1 s' },
+      { time: 4 },
+    ]),
+  },
+});
+```
+
+- `time` and `duration` are in seconds. Line breaks in `comment` are kept.
+- After Effects only creates the markers when "Create Layer Markers From
+  Footage XMP Metadata" is turned on in its preferences.
+- Marker colors aren't stored in the file, so they can't be set.
+- Only works with `MovOutputFormat`. For MP4, After Effects reads XMP from
+  a box MediaBunny doesn't write.
+
 ## Canvas Sources
 
 `addFrameFromCanvas()` reads any `HTMLCanvasElement` or `OffscreenCanvas`:

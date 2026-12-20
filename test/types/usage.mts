@@ -10,7 +10,8 @@ import createDefault, {
 import createPoolDefault, {
   createProResEncoderPool, type ProResEncoderPool, type ProResEncoderPoolOptions,
 } from 'prores-wasm-encoder/parallel';
-import { registerProResEncoder } from 'prores-wasm-encoder/mediabunny';
+import { registerProResEncoder, buildMarkerXmp } from 'prores-wasm-encoder/mediabunny';
+import type { Marker } from 'prores-wasm-encoder/mediabunny';
 
 declare const canvas: HTMLCanvasElement;
 declare const offscreen: OffscreenCanvas;
@@ -77,6 +78,9 @@ export async function pool(): Promise<Blob> {
 export function mediabunny(): void {
   registerProResEncoder();
   registerProResEncoder({ workers: 0 });
+  const markers: Marker[] = [{ time: 0 }, { time: 1.5, duration: 1, comment: 'hit' }];
+  const xmp: Uint8Array = buildMarkerXmp(markers);
+  void xmp;
 }
 
 export async function misuse(): Promise<void> {
@@ -85,6 +89,8 @@ export async function misuse(): Promise<void> {
   enc.initialize({ width: 64, height: 64, profile: 7 });
   // @ts-expect-error: width is required
   enc.initialize({ height: 64 });
+  // @ts-expect-error: marker time is required
+  buildMarkerXmp([{ comment: 'no time' }]);
   // @ts-expect-error: range is 'full' | 'limited'
   enc.initialize({ width: 64, height: 64, range: 'tv' });
 }
