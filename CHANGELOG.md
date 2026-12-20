@@ -5,7 +5,7 @@ follows [Semantic Versioning](https://semver.org): from 1.0.0 on, the
 public API is what the TypeScript declarations (`.d.ts`) describe, and
 breaking changes to it only ship in a new major version.
 
-## [Unreleased]
+## [1.1.0] - 2026-12-20
 
 ### Added
 
@@ -157,6 +157,7 @@ Tagged, but not published to npm; 0.3.1 ships its features.
 
 - Fixed 4444 alpha quality.
 
+[1.1.0]: https://github.com/OlivierEstevez/ProRes-WASM-encoder/compare/v1.0.3...v1.1.0
 [1.0.3]: https://github.com/OlivierEstevez/ProRes-WASM-encoder/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/OlivierEstevez/ProRes-WASM-encoder/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/OlivierEstevez/ProRes-WASM-encoder/compare/v1.0.0...v1.0.1
