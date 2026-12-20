@@ -38,4 +38,28 @@ export declare function registerProResEncoder(
   options?: RegisterProResEncoderOptions
 ): void;
 
+/** A timed marker After Effects shows on the imported layer. */
+export interface Marker {
+  /** Start, in seconds from the start of the movie. */
+  time: number;
+  /** Length in seconds. Omit (or 0) for a single-frame marker. */
+  duration?: number;
+  /** Marker text (After Effects' "Comment" field). Line breaks are kept. */
+  comment?: string;
+}
+
+/**
+ * Build an XMP packet with markers that After Effects imports as layer
+ * markers. Pass it as the raw `XMP_` metadata tag of a MediaBunny output
+ * using MovOutputFormat:
+ *
+ * ```js
+ * output.setMetadataTags({ raw: { XMP_: buildMarkerXmp(markers) } });
+ * ```
+ *
+ * Marker colors are not stored in the file. MP4 outputs are not supported
+ * (After Effects reads MP4 XMP from a box MediaBunny doesn't write).
+ */
+export declare function buildMarkerXmp(markers: readonly Marker[]): Uint8Array;
+
 export default registerProResEncoder;

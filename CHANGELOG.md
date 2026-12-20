@@ -5,6 +5,15 @@ follows [Semantic Versioning](https://semver.org): from 1.0.0 on, the
 public API is what the TypeScript declarations (`.d.ts`) describe, and
 breaking changes to it only ship in a new major version.
 
+## [Unreleased]
+
+### Added
+
+- `buildMarkerXmp(markers)` in `prores-wasm-encoder/mediabunny`: builds an
+  XMP packet with timed markers (start, duration, comment) that After
+  Effects imports as layer markers. Pass it to MediaBunny as the raw
+  `XMP_` metadata tag of a `.mov` output.
+
 ## [1.0.3] - 2026-10-07
 
 ### Fixed

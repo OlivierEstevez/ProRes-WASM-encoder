@@ -82,6 +82,11 @@ These are hard-won lessons — violating any of these causes subtle visual corru
 - **Slice layout**: A MB row is full 8-MB slices, then the remainder as descending power-of-two slices (7 = 4+2+1), like FFmpeg. Decoders derive this from `log2_slice_mb_width`; one odd-width tail slice makes FFmpeg fail with "slice out of bounds" (e.g. 720 px wide).
 - **Color metadata**: The `colr` atom is `nclc 1-13-1` (BT.709 primaries/matrix, sRGB transfer) in both the C muxer and the MediaBunny adapter, because canvas pixels are sRGB-encoded. Transfer 1 (or 2) makes AVFoundation brighten midtones (gray 128 shows as 139). FFmpeg ignores the transfer when converting to RGB, so FFmpeg-based tests can't catch this; measure in AVFoundation. The ProRes frame header keeps 1-1-1 (RDD 36 doesn't list 13).
 
+## After Effects Markers
+
+- `buildMarkerXmp` (`lib/markers.js`, exported from `/mediabunny`) builds an XMP packet; MediaBunny writes it to `moov/udta/XMP_` via `setMetadataTags({ raw: { XMP_ } })`. Layout copies what After Effects writes for comp markers (`xmpDM:Tracks`, track `comp_markers`, `frameRate="f24576"`, times in 1/24576 s), placed on the root description instead of AE's `xmpMM:Pantry` nesting; both import in AE 2026.
+- Times round up to the next tick so a marker never lands before its frame start (round-to-nearest puts 30 fps frame 1 on frame 0 if AE floors). Marker color isn't in the XMP. MP4 needs a top-level XMP `uuid` box that MediaBunny doesn't write. The C muxer writes no `udta`.
+
 ## Testing Against FFmpeg
 
 ```bash
